@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Bebas Neue", sans-serif;
+
+  --color-white: #ffffff;
+  --color-neutral-900: #1a1a1a;
+  --color-dark-near-black: #080808;
+  --color-dark-bg: #000000;
+
+  --shadow-white-glow: 0 0 20px rgba(255,255,255,0.2);
+  --shadow-white-strong: 0 0 40px rgba(255,255,255,0.35);
+}
+
+html {
+  /* Scale density 0.70 - this brings 1rem down */
+  font-size: 11.2px;
+  background-color: #000000;
+  color: #FFFFFF;
+  scrollbar-color: #ffffff #000000;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 768px) {
+  html {
+    /* Extra 10% reduction on mobile: 11.2px * 0.9 = 10.08px */
+    font-size: 10.08px;
+  }
+}
+
+
+
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+}
+
+/* Grain texture pseudo-element */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 768px) {
+  body::after {
+    opacity: 0.02;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #ffffff 0%, #aaaaaa 50%, #ffffff 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: 0% center; }
+}
+
+@keyframes slide-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slide-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-right {
+  animation: slide-right 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left {
+  animation: slide-left 30s linear infinite;
+  will-change: transform;
+}
+
+@layer components {
+  /* Subtle glow border trace for cards */
+  .card-glow {
+    position: relative;
+    border-top: 1px solid rgba(255,255,255, 0.4);
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 20;
+  }
+  .card-glow:hover::before {
+    border-color: rgba(255,255,255, 0.5);
+    box-shadow: 0 0 20px rgba(255,255,255, 0.15) inset, 0 0 20px rgba(255,255,255, 0.15);
+  }
+  
+  /* Staggered left-to-right wipe for text */
+  .reveal-wipe {
+    position: relative;
+    display: inline-block;
+    color: transparent;
+  }
+  .reveal-wipe::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: white;
+    width: 0%;
+    height: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: width 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .reveal-wipe.active::after {
+    width: 100%;
+  }
+}
+
+.scanlines {
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+}
